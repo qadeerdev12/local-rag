@@ -18,6 +18,14 @@ export default function App() {
 
   useEffect(refresh, [refresh]);
 
+  // The server may still be starting (checking Ollama) when the page first loads.
+  // While there's an error, retry every 2 seconds; the message clears once it connects.
+  useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(refresh, 2000);
+    return () => clearTimeout(timer);
+  }, [error, refresh]);
+
   return (
     <div className="layout">
       <DocumentPanel documents={documents} onChange={refresh} loadError={error} />

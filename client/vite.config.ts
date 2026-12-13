@@ -5,6 +5,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Forward /api/* to the Express server so we don't need CORS.
-    proxy: { "/api": "http://localhost:3001" },
+    proxy: { "/api": "http://127.0.0.1:3001" },
   },
 });

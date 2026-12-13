@@ -38,8 +38,9 @@ async function main() {
     res.status(400).json({ error: message });
   });
 
-  app.listen(config.port, () => {
-    console.log(`🚀 API listening on http://localhost:${config.port}`);
+  // 127.0.0.1 (not "localhost") so the Vite proxy always finds us over IPv4.
+  app.listen(config.port, "127.0.0.1", () => {
+    console.log(`🚀 API listening on http://127.0.0.1:${config.port}`);
   });
 }
 

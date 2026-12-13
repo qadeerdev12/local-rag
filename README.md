@@ -69,7 +69,7 @@ Qwen3's "thinking" mode is turned off (`think: false`), so only the final answer
 
 | Variable | Default | Notes |
 |---|---|---|
-| `OLLAMA_HOST` | `http://localhost:11434` | Where Ollama runs |
+| `OLLAMA_HOST` | `http://127.0.0.1:11434` | Where Ollama runs |
 | `CHAT_MODEL` | `qwen3:8b` | Any Ollama chat model |
 | `EMBED_MODEL` | `nomic-embed-text` | Any Ollama embedding model |
 | `PORT` | `3001` | API port (if you change it, also change the proxy in `client/vite.config.ts`) |
